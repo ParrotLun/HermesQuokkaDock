@@ -4,45 +4,38 @@
 
 ---
 
-## 1. 建立資料夾
+## 1. Clone Hermes Agent
 
 ```bash
-mkdir -p ~/hermes-lab
-cd ~/hermes-lab
-```
-
----
-
-## 2. Clone Hermes Agent
-
-```bash
-git clone https://github.com/NousResearch/hermes-agent.git
+cd ~
+git clone https://github.com/ParrotLun/HermesQuokkaDock.git
+cd ~/HermesQuokkaDock
 mkdir -p hermes-data workspace
 ```
 
 ---
 
-## 3. Build Docker image
+## 2. Build Docker image
 
 ```bash
-cd ~/hermes-lab/hermes-agent
+cd ~/HermesQuokkaDock/hermes-agent
 docker build -t hermes-agent:local .
 ```
 
 ---
 
-## 4. 準備 Docker Compose
+## 3. 準備 Docker Compose
 
 把安全化後的 `docker-compose.yml` 放在：
 
 ```bash
-~/hermes-lab/docker-compose.yml
+~/HermesQuokkaDock/docker-compose.yml
 ```
 
 確認目錄結構：
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 ls
 ```
 
@@ -75,7 +68,7 @@ HERMES_GID:
 ## 6. 啟動 Dashboard
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 docker compose up -d dashboard
 ```
 
@@ -154,7 +147,7 @@ API key: dummy 或 none，視你的 server 是否驗證
 ## 9. 關閉
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 docker compose down
 ```
 

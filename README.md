@@ -19,13 +19,13 @@
 建議工作目錄：
 
 ```bash
-~/hermes-lab
+~/HermesQuokkaDock
 ```
 
 建議結構：
 
 ```text
-hermes-lab/
+HermesQuokkaDock/
 ├── docker-compose.yml
 ├── hermes-agent/
 ├── hermes-data/
@@ -53,34 +53,29 @@ hermes-lab/
 
 ## 安裝流程摘要
 
-### 1. 建立工作目錄
+### 1. Clone Hermes Agent
 
 ```bash
-mkdir -p ~/hermes-lab
-cd ~/hermes-lab
-```
-
-### 2. Clone Hermes Agent
-
-```bash
-git clone https://github.com/NousResearch/hermes-agent.git
+cd ~
+git clone https://github.com/ParrotLun/HermesQuokkaDock.git
+cd ~/HermesQuokkaDock
 mkdir -p hermes-data workspace
 ```
 
-### 3. Build Docker image
+### 2. Build Docker image
 
 ```bash
-cd ~/hermes-lab/hermes-agent
+cd ~/HermesQuokkaDock/hermes-agent
 docker build -t hermes-agent:local .
 ```
 
-### 4. 回到外層目錄
+### 3. 回到外層目錄
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 ```
 
-### 5. 準備 `docker-compose.yml`
+### 4. 準備 `docker-compose.yml`
 
 請參考本 repo 的 `docker-compose.yml`。
 
@@ -100,7 +95,7 @@ cd ~/hermes-lab
 ## 啟動 Dashboard
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 docker compose up -d dashboard
 ```
 
@@ -127,7 +122,7 @@ docker compose logs -f dashboard
 ## 啟動 Hermes CLI
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 docker compose run --rm hermes hermes
 ```
 
@@ -184,7 +179,7 @@ API key: 若本地 server 不驗證，可填 dummy 或 none
 下班或不用時建議關掉：
 
 ```bash
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 docker compose down
 ```
 
@@ -246,7 +241,7 @@ docker compose down
 
 ```bash
 # 進入工作目錄
-cd ~/hermes-lab
+cd ~/HermesQuokkaDock
 
 # 開 Dashboard
 docker compose up -d dashboard

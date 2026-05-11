@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HERMES_DIR="$HOME/hermes-lab"
+HERMES_DIR="$HOME/HermesQuokkaDock"
 
 cd "$HERMES_DIR"
 
@@ -28,7 +28,7 @@ case "$answer" in
   *)
     echo
     echo "Dashboard is running. You can start CLI later with:"
-    echo "  cd ~/hermes-lab"
+    echo "  cd ~/HermesQuokkaDock"
     echo "  docker compose run --rm hermes hermes"
     ;;
 esac
