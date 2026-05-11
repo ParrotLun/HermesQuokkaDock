@@ -1,0 +1,94 @@
+services:
+  hermes:
+    image: hermes-agent:local
+    container_name: hermes-agent-safe
+    stdin_open: true
+    tty: true
+
+    environment:
+      HERMES_HOME: /opt/data
+      # 建議改成自己的 UID/GID：執行 id -u 和 id -g 查看。
+      HERMES_UID: "填這裡"
+      HERMES_GID: "填這裡"
+      PYTHONUNBUFFERED: "1"
+
+    # 先移除全部 Linux capabilities，再只加回 Hermes entrypoint
+    # 做 UID/GID remap 所需的最小權限。
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 6g
+    cpus: "4.0"
+    pids_limit: 512
+
+    volumes:
+      # Hermes config、skills、sessions、provider 設定。
+      - ./hermes-data:/opt/data
+
+      # Hermes Agent 可讀寫的沙盒工作區。
+      # 不要掛整個 home directory。
+      - ./workspace:/workspace
+
+    working_dir: /workspace
+
+    # 讓 container 可以連到 host 上的服務，例如本地模型 server。
+    # 如果你的模型 endpoint 是固定內網 IP，這行保留也無妨。
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    networks:
+      - hermes-net
+
+  dashboard:
+    image: hermes-agent:local
+    container_name: hermes-dashboard-safe
+    restart: unless-stopped
+
+    environment:
+      HERMES_HOME: /opt/data
+      HERMES_UID: "填這裡"
+      HERMES_GID: "填這裡"
+      PYTHONUNBUFFERED: "1"
+
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 1g
+    cpus: "1.0"
+    pids_limit: 256
+
+    volumes:
+      - ./hermes-data:/opt/data
+
+    # Hermes Dashboard 會拒絕直接 bind 0.0.0.0，因為 Dashboard 可能暴露
+    # API keys/config。這裡使用 --insecure 的前提是：ports 僅綁定 host localhost。
+    command: ["dashboard", "--host", "0.0.0.0", "--no-open", "--port", "9119", "--insecure"]
+
+    # 重要：只綁定主機 localhost，不要改成 "9119:9119"。
+    ports:
+      - "127.0.0.1:9119:9119"
+
+    networks:
+      - hermes-net
+
+networks:
+  hermes-net:
+    driver: bridge
